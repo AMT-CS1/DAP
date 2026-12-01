@@ -1,0 +1,7 @@
+program IOStringSpasi
+kamus
+    a : string
+algoritma
+    input(a)
+    output(a)
+endprogram

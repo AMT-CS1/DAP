@@ -1,0 +1,7 @@
+program OpDiv
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a div b)
+endprogram

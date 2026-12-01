@@ -1,0 +1,7 @@
+program VarInteger
+kamus
+    bilangan : integer
+algoritma
+    bilangan <- 4
+    output(bilangan)
+endprogram

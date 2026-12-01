@@ -1,0 +1,7 @@
+program IOReal
+kamus
+    a : real
+algoritma
+    input(a)
+    output(a)
+endprogram

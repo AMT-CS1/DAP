@@ -1,0 +1,9 @@
+program PercabanganIf
+kamus
+    a : integer
+algoritma
+    input(a)
+    if a > 6 then
+        output("Hello")
+    endif
+endprogram

@@ -1,0 +1,8 @@
+program BanyakVariabel
+kamus
+    a, b : integer
+algoritma
+    a <- 1
+    b <- 2
+    output("Nilai a =", a, "b =", b)
+endprogram

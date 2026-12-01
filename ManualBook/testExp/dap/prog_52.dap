@@ -1,0 +1,15 @@
+program NestedWhile
+kamus
+    i, j : integer
+algoritma
+    i <- 0
+    while i < 2 do
+        output("Satu")
+        j <- 0
+        while j < 2 do
+            output("Dua")
+            j <- j + 1
+        endwhile
+        i <- i + 1
+    endwhile
+endprogram

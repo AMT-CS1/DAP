@@ -1,0 +1,8 @@
+program KonstantaReal
+kamus
+    constant pi : real <- 3.14
+    radius : real
+algoritma
+    radius <- 10
+    output(2 * pi * radius)
+endprogram

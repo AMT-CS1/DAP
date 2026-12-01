@@ -1,0 +1,7 @@
+program VarChar
+kamus
+    nilai : char
+algoritma
+    nilai <- 'A'
+    output(nilai)
+endprogram

@@ -1,0 +1,8 @@
+program S5
+kamus
+    i : integer
+algoritma
+    for i <- 1 to 5 step 1.5 do
+        output(i)
+    endfor
+endprogram

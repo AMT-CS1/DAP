@@ -1,0 +1,7 @@
+program OpBagiReal
+kamus
+    a, b : real
+algoritma
+    input(a, b)
+    output(a / b)
+endprogram

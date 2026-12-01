@@ -1,0 +1,11 @@
+program OpAssignment
+kamus
+    a, b, c : integer
+    r : real
+algoritma
+    input(a, b)
+    c <- a + b
+    r <- c
+    output(c)
+    output(r)
+endprogram

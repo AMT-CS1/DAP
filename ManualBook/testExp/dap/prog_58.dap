@@ -1,0 +1,12 @@
+program DependOnKondisi
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on
+        a == 1 : output("Hello")
+        a == 2 : output("Hi")
+        a == 3 : output("Hola")
+        default : output("No")
+    enddependon
+endprogram

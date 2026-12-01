@@ -1,0 +1,7 @@
+program IOChar
+kamus
+    a, b : char
+algoritma
+    input(a, b)
+    output(a, b)
+endprogram

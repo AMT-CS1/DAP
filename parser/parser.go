@@ -572,7 +572,7 @@ func addexpr() (string, string) {
 			l, c := token.GetLineCol()
 			log.Printf("DAP.p %v:%v -- Mismatch add-expression %v vs. %v", l, c, atyp, btyp)
 			errcount++
-		} else if typ == "$CHARRAY" {
+		} else if atyp == "$CHARRAY" {
 			if typ != "$PLUS" { // dunno what to generate yet
 				l, c := token.GetLineCol()
 				log.Printf("DAP.p %v:%v -- illegal operation %v on %v", l, c, typ, atyp)
@@ -628,6 +628,16 @@ func relexpr() (string, string) {
 		}
 		if atyp == "$REAL" { // change to real operations
 			typ = em.Rmap[typ]
+		} else if atyp == "$CHARRAY" {
+			if typ == "$EQ" {
+				typ = "$SEQ"
+			} else if typ == "$NEQ" {
+				typ = "$SNEQ"
+			} else {
+				l, c := token.GetLineCol()
+				log.Printf("DAP.p %v:%v -- Illegal comparison %v on string", l, c, typ)
+				errcount++
+			}
 		}
 		val := em.EMPTY
 		if aval != em.EMPTY && bval != em.EMPTY {
@@ -891,7 +901,7 @@ func output_stmt(lvl int) {
 	em.GenOutNL()
 }
 
-/* for assignment to/downto expression do code_list endfor
+/* for assignment to/downto expression [step expression] do code_list endfor
  */
 func for_stmt(lvl int) {
 	// log.Print("for stmt")
@@ -908,7 +918,29 @@ func for_stmt(lvl int) {
 		errcount++
 	}
 	em.GenPush(totyp, toval)
+
+	// opsional: step <ekspresi integer>
+	stepVal := "1"
+	stepVar := false
+	if skip("$STEP") {
+		styp, sval := addexpr()
+		if styp != "$INT" {
+			l, c := token.GetLineCol()
+			log.Printf("DAP.p %v:%v -- Forloop step must be integer", l, c)
+			errcount++
+		}
+		if sval == em.EMPTY {
+			stepVar = true
+		} else {
+			stepVal = sval
+		}
+	}
+
 	em.GenLoc(l1)
+	if stepVar {
+		// stack: [..., target, step] -> swap -> [..., step, target]
+		em.GenOpCmd("$SWAP")
+	}
 	em.GenDup()
 	em.GenCopy(parent, loc)
 	if incr { // target value op current value
@@ -917,27 +949,43 @@ func for_stmt(lvl int) {
 		em.GenOpCmd("$LEQ")
 	}
 	em.GenCond(l2, em.EMPTY)
+	if stepVar {
+		// restore stack: [..., target, step]
+		em.GenOpCmd("$SWAP")
+	}
 	if skip("$DO") {
 		em.GenLine(token.GetLineCol())
 	}
 	code_block(lvl + 1)
-	// if skip("ENDFOR") { // optional
-	// 	em.GenLine(token.GetLineCol())
-	// }
 	expectEnd("$ENDFOR", "$FOR", "endfor expected")
 	em.GenLine(token.GetLineCol())
-	// log.Print("for stmt inc/dec here ", incr)
-	em.GenCopy(parent, loc)
-	if incr {
-		em.GenConst(totyp, "1")
+	if stepVar {
+		// stack: [..., target, step]
+		em.GenDup()
+		em.GenCopy(parent, loc)
+		em.GenOpCmd("$SWAP")
+		if incr {
+			em.GenOpCmd("$PLUS")
+		} else {
+			em.GenOpCmd("$MINUS")
+		}
+		em.GenStore(totyp, parent, loc, em.EMPTY)
 	} else {
-		em.GenConst(totyp, "-1")
+		em.GenCopy(parent, loc)
+		em.GenConst(totyp, stepVal)
+		if incr {
+			em.GenOpCmd("$PLUS")
+		} else {
+			em.GenOpCmd("$MINUS")
+		}
+		em.GenStore(totyp, parent, loc, em.EMPTY)
 	}
-	em.GenOpCmd("$PLUS")
-	em.GenStore(totyp, parent, loc, em.EMPTY)
 	em.GenGoto(l1)
 	em.GenLoc(l2)
 	em.GenPop()
+	if stepVar {
+		em.GenPop()
+	}
 }
 
 /* while bool_expr do code_list endwhile
@@ -1093,9 +1141,71 @@ func if_stmt(lvl int) {
 }
 
 /*
+exec_single_stmt: jalankan satu pernyataan (dipakai oleh code_block dan aksi sebaris case/depend on)
+*/
+func exec_single_stmt(typ string, lvl int) {
+	switch typ {
+	case "$NAME":
+		em.GenLine(token.GetLineCol())
+		assignment(lvl)
+
+	case "$INPUT":
+		em.GenLine(token.GetLineCol())
+		input_stmt(lvl)
+
+	case "$OUTPUT":
+		em.GenLine(token.GetLineCol())
+		output_stmt(lvl)
+
+	case "$FOR":
+		for_stmt(lvl)
+
+	case "$WHILE":
+		while_stmt(lvl)
+
+	case "$REPEAT":
+		repeat_stmt(lvl)
+
+	case "$IF":
+		em.GenLine(token.GetLineCol())
+		if_stmt(lvl)
+
+	case "$CASE":
+		em.GenLine(token.GetLineCol())
+		case_stmt(lvl)
+
+	case "$DEPEND":
+		em.GenLine(token.GetLineCol())
+		depend_stmt(lvl)
+
+	default: // remove the impending token
+		token.Next()
+	}
+}
+
+/*
+branch_body: jalankan isi satu cabang case / depend on, baik sebaris (1 : output("Hi"))
+maupun multi-baris (baris baru diindentasi).
+*/
+func branch_body(lvl int, labelCno int) {
+	typ := token.Peek()
+	if !token.First && typ != "$ENDPROG" {
+		// aksi sebaris setelah ':' (mis. 1 : output("Hello"))
+		exec_single_stmt(typ, lvl+1)
+		return
+	}
+	bodyLvl := lvl + 1
+	if tab > 0 && labelCno > lvl*tab {
+		bodyLvl = lvl + 2
+	}
+	code_block(bodyLvl)
+}
+
+/*
 case expr of {expr : code_list}* [otherwise code_list] endcase
 
 	labels either "expr : ...", "expr ) ...", or "expr :) ..."
+	mendukung label sejajar kolom case maupun menjorok 1 level, serta aksi sebaris / multi-baris.
 */
 func case_stmt(lvl int) {
 	// log.Print("case stmt")
@@ -1110,6 +1220,7 @@ func case_stmt(lvl int) {
 	lfin := em.GenLabel()
 	expect("$OF", "of expected")
 	for isStartExpression() && !(token.Peek() == "$NAME" && strings.EqualFold(token.Val, "end")) {
+		labelCno := token.Cno
 		em.GenLine(token.GetLineCol()) //!
 		em.GenDup()                    // make a copy of case expression, vs. label expression
 		ltyp, lval := expression()
@@ -1127,24 +1238,134 @@ func case_stmt(lvl int) {
 
 		skip("$COLON")
 		skip("$RIGHTPAR")
-		code_block(lvl + 1)
+		branch_body(lvl, labelCno)
 		em.GenGoto(lfin)
 		em.GenLoc(lnex)
 	}
-	if token.Typ == "$DEFAULT" { // default block
+	if token.Peek() == "$DEFAULT" { // default block
+		labelCno := token.Cno
 		em.GenLine(token.GetLineCol()) //!
 		skip("$DEFAULT")
 		skip("$COLON")
 		skip("$RIGHTPAR")
-		code_block(lvl + 1)
+		branch_body(lvl, labelCno)
 	}
 	em.GenLoc(lfin)
 	em.GenPop()
-	// if skip("$ENDCASE") { // optional
-	// 	em.GenLine(token.GetLineCol()) //!
-	// }
 	expectEnd("$ENDCASE", "$CASE", "endcase expected")
 	em.GenLine(token.GetLineCol()) //!
+}
+
+/*
+depend on [(expr)]
+
+	{ label_or_cond : stmt_or_block }*
+	[ (default | otherwise) [:] stmt_or_block ]
+
+enddependon  (atau "end depend on" / "end depend" / "enddepend")
+
+Mendukung 2 bentuk sesuai standar buku kampus:
+1. Berbasis nilai:   depend on (a)  -> 1 : output("Hello")
+2. Berbasis kondisi: depend on      -> a == 1 : output("Hello")
+*/
+func expectEndDepend() {
+	tok := token.Next()
+	if tok == "$ENDDEPEND" {
+		return
+	}
+	if strings.EqualFold(token.Val, "end") && token.Peek() == "$DEPEND" && !token.First {
+		token.Next() // konsumsi "depend"
+		if token.Peek() == "$ON" && !token.First {
+			token.Next() // konsumsi opsional "on"
+		}
+		return
+	}
+	l, c := token.GetLineCol()
+	log.Printf("DAP.p %v:%v -- enddependon expected", l, c)
+	errcount++
+	token.PushBack()
+}
+
+func depend_stmt(lvl int) {
+	expect("$DEPEND", "depend expected")
+	expect("$ON", "on expected")
+
+	// Jika token berikutnya berada di baris yang SAMA (!token.First), berarti bentuk berbasis nilai: depend on (expr)
+	// Jika di baris BARU (token.First), berarti bentuk berbasis kondisi boolean: depend on \n cond : ...
+	token.Peek()
+	hasSelector := !token.First
+
+	lfin := em.GenLabel()
+
+	if hasSelector {
+		ctyp, cval := expression()
+		if cval != em.EMPTY {
+			l, c := token.GetLineCol()
+			log.Printf("DAP.p %v:%v -- Useless switch/case, has constant expression", l, c)
+			em.GenConst(ctyp, cval)
+		}
+		for isStartExpression() && !(token.Peek() == "$NAME" && strings.EqualFold(token.Val, "end")) {
+			labelCno := token.Cno
+			em.GenLine(token.GetLineCol())
+			em.GenDup()
+			ltyp, lval := expression()
+			if ltyp != ctyp {
+				l, c := token.GetLineCol()
+				log.Printf("DAP.p %v.%v -- mismatch case label type", l, c)
+				errcount++
+			}
+			lnex := em.GenLabel()
+			em.GenCase(lnex, ltyp, lval)
+
+			skip("$COLON")
+			skip("$RIGHTPAR")
+			branch_body(lvl, labelCno)
+			em.GenGoto(lfin)
+			em.GenLoc(lnex)
+		}
+		if token.Peek() == "$DEFAULT" {
+			labelCno := token.Cno
+			em.GenLine(token.GetLineCol())
+			skip("$DEFAULT")
+			skip("$COLON")
+			skip("$RIGHTPAR")
+			branch_body(lvl, labelCno)
+		}
+		em.GenLoc(lfin)
+		em.GenPop()
+	} else {
+		// Bentuk berbasis kondisi boolean (seperti if / else if / else)
+		for isStartExpression() && !(token.Peek() == "$NAME" && strings.EqualFold(token.Val, "end")) {
+			labelCno := token.Cno
+			em.GenLine(token.GetLineCol())
+			etyp, eval := boolexpr()
+			if etyp != "$BOOL" {
+				l, c := token.GetLineCol()
+				log.Printf("DAP.p %v:%v -- Non boolean condition", l, c)
+				errcount++
+			}
+			lnex := em.GenLabel()
+			em.GenCond(lnex, eval)
+
+			skip("$COLON")
+			skip("$RIGHTPAR")
+			branch_body(lvl, labelCno)
+			em.GenGoto(lfin)
+			em.GenLoc(lnex)
+		}
+		if token.Peek() == "$DEFAULT" {
+			labelCno := token.Cno
+			em.GenLine(token.GetLineCol())
+			skip("$DEFAULT")
+			skip("$COLON")
+			skip("$RIGHTPAR")
+			branch_body(lvl, labelCno)
+		}
+		em.GenLoc(lfin)
+	}
+
+	expectEndDepend()
+	em.GenLine(token.GetLineCol())
 }
 
 var tab = 0
@@ -1208,39 +1429,7 @@ func code_block(lvl int) {
 			break
 		}
 		syncStartBlock(lvl)
-		switch typ {
-		case "$NAME":
-			em.GenLine(token.GetLineCol())
-			assignment(lvl)
-
-		case "$INPUT":
-			em.GenLine(token.GetLineCol())
-			input_stmt(lvl)
-
-		case "$OUTPUT":
-			em.GenLine(token.GetLineCol())
-			output_stmt(lvl)
-
-		case "$FOR":
-			for_stmt(lvl)
-
-		case "$WHILE":
-			while_stmt(lvl)
-
-		case "$REPEAT":
-			repeat_stmt(lvl)
-
-		case "$IF":
-			em.GenLine(token.GetLineCol())
-			if_stmt(lvl)
-
-		case "$CASE":
-			em.GenLine(token.GetLineCol())
-			case_stmt(lvl)
-
-		default: // remove the impending token
-			token.Next()
-		}
+		exec_single_stmt(typ, lvl)
 	}
 }
 

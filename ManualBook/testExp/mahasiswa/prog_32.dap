@@ -1,0 +1,7 @@
+program OpMod
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a mod b)
+endprogram

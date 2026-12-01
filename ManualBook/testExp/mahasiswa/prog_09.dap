@@ -1,0 +1,7 @@
+program VarString
+kamus
+    nama : string
+algoritma
+    nama <- "John Lennon"
+    output(nama)
+endprogram

@@ -1,0 +1,9 @@
+program VarBoolean
+kamus
+    ketemu, selesai : boolean
+algoritma
+    ketemu <- false
+    selesai <- true
+    output(ketemu)
+    output(selesai)
+endprogram

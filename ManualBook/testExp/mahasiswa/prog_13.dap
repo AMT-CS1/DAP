@@ -1,0 +1,10 @@
+program InisialisasiKamus
+kamus
+    total : integer <- 9000
+    a, b, c : integer <- 5
+    flag : boolean <- true
+algoritma
+    output(total)
+    output(a, b, c)
+    output(flag)
+endprogram

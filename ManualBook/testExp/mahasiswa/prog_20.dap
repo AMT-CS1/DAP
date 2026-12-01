@@ -1,0 +1,7 @@
+program IOInteger
+kamus
+    a : integer
+algoritma
+    input(a)
+    output(a)
+endprogram

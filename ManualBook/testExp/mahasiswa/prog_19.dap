@@ -1,0 +1,7 @@
+program KomentarGarisMiring
+kamus
+    a : integer // menyimpan bilangan bulat
+algoritma
+    a <- 10 // memberi nilai awal
+    output(a)
+endprogram

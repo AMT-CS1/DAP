@@ -1,0 +1,1946 @@
+\documentclass[10pt,oneside]{book}
+
+% === Ukuran Halaman: ISO B5 (176mm x 250mm, sesuai buku panduan 2022) ===
+\usepackage[
+  paperwidth=176mm,
+  paperheight=250mm,
+  top=20mm,
+  bottom=20mm,
+  left=18mm,
+  right=18mm,
+  headheight=16pt,
+  headsep=8mm,
+  footskip=10mm
+]{geometry}
+
+% === Font & Encoding (pdfLaTeX — portabel di semua sistem) ===
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\renewcommand{\chaptername}{Bab}
+\renewcommand{\contentsname}{Daftar Isi}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% === Warna (Aksen Merah Marun Telkom University + Slate Navy) ===
+\usepackage[table]{xcolor}
+\definecolor{telkomred}{HTML}{B21F24}
+\definecolor{telkomdark}{HTML}{7A1317}
+\definecolor{slatenavy}{HTML}{1E293B}
+\definecolor{slategray}{HTML}{475569}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{codeborder}{HTML}{CBD5E1}
+\definecolor{kwcolor}{HTML}{991B1B}
+\definecolor{typecolor}{HTML}{0F766E}
+\definecolor{strcolor}{HTML}{B45309}
+\definecolor{cmtcolor}{HTML}{64748B}
+\definecolor{warnbg}{HTML}{FEF2F2}
+\definecolor{warnborder}{HTML}{DC2626}
+\definecolor{notebg}{HTML}{EFF6FF}
+\definecolor{noteborder}{HTML}{2563EB}
+\definecolor{tipsbg}{HTML}{F0FDFA}
+\definecolor{tipsborder}{HTML}{0D9488}
+\definecolor{okbg}{HTML}{F0FDF4}
+\definecolor{okborder}{HTML}{16A34A}
+
+% === Tabel, Daftar, dan Hyperlink ===
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist[itemize]{nosep, leftmargin=1.4em, itemsep=2.5pt, topsep=3pt}
+\setlist[enumerate]{nosep, leftmargin=1.6em, itemsep=2.5pt, topsep=3pt}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=telkomdark,
+  urlcolor=telkomred,
+  citecolor=telkomdark,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  pdftitle={Panduan Penulisan Pseudocode Dasar untuk Mahasiswa},
+  pdfauthor={Fakultas Informatika - Telkom University}
+]{hyperref}
+
+% === Header & Footer ===
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slategray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\color{telkomred}Panduan Pseudocode Mahasiswa}
+\fancyfoot[C]{\small\sffamily\color{slategray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{codeborder}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\sffamily\color{slategray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% === Gaya Judul Bab & Subbab ===
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{slatenavy}}
+  {\large\color{telkomred}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {4pt}
+  {\LARGE}
+  [\vspace{4pt}{\color{telkomred}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+
+\titleformat{\section}
+  {\normalfont\sffamily\bfseries\large\color{slatenavy}}
+  {\color{telkomred}\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+% === Syntax Highlighting Pseudocode DAP ===
+\usepackage{listings}
+\lstdefinelanguage{DAP}{
+  morekeywords=[1]{
+    program,kamus,algoritma,endprogram,
+    constant,const,konstan,
+    input,output,
+    for,to,downto,step,do,endfor,while,endwhile,repeat,until,
+    if,then,else,elif,elseif,endif,
+    case,of,switch,depend,on,enddependon,enddepend,otherwise,default,endcase,endswitch,
+    and,or,not,div,mod,true,false,end
+  },
+  morekeywords=[2]{
+    integer,int,real,character,char,boolean,string
+  },
+  sensitive=false,
+  morecomment=[l]{//},
+  morecomment=[s]{\{}{\}},
+  morecomment=[s]{(*}{*)},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\lstdefinestyle{dapraw}{
+  language=DAP,
+  basicstyle=\ttfamily\small\color{slatenavy},
+  keywordstyle=[1]\bfseries\color{kwcolor},
+  keywordstyle=[2]\bfseries\color{typecolor},
+  commentstyle=\itshape\color{cmtcolor},
+  stringstyle=\color{strcolor},
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=4,
+  keepspaces=true,
+  columns=fullflexible,
+  aboveskip=2pt,
+  belowskip=2pt,
+  xleftmargin=2pt,
+  frame=none
+}
+
+\lstdefinestyle{iocode}{
+  basicstyle=\ttfamily\footnotesize\color{slatenavy},
+  showstringspaces=false,
+  breaklines=true,
+  keepspaces=true,
+  columns=fullflexible,
+  aboveskip=1pt,
+  belowskip=1pt,
+  xleftmargin=2pt,
+  frame=none
+}
+
+% === Kotak Program, Perbandingan Salah/Benar, & Callout ===
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{programbox}[1]{
+  enhanced,
+  breakable=false,
+  colback=codebg,
+  colframe=codeborder,
+  colbacktitle=slatenavy,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.6pt,
+  top=4pt, bottom=4pt, left=7pt, right=7pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=7pt, after skip=7pt
+}
+
+\newtcolorbox{catatanbox}[1][Catatan]{
+  enhanced, breakable,
+  colback=notebg, colframe=noteborder,
+  leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\sffamily\bfseries\small\color{noteborder},
+  title={#1}, colbacktitle=notebg, boxed title style={empty},
+  attach title to upper={\par\vspace{2pt}},
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{peringatanbox}[1][Perhatian di CodeRunner]{
+  enhanced, breakable,
+  colback=warnbg, colframe=warnborder,
+  leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\sffamily\bfseries\small\color{warnborder},
+  title={#1}, colbacktitle=warnbg, boxed title style={empty},
+  attach title to upper={\par\vspace{2pt}},
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{tipsbox}[1][Tips]{
+  enhanced, breakable,
+  colback=tipsbg, colframe=tipsborder,
+  leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  fonttitle=\sffamily\bfseries\small\color{tipsborder},
+  title={#1}, colbacktitle=tipsbg, boxed title style={empty},
+  attach title to upper={\par\vspace{2pt}},
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{salahbox}[1][SALAH (Error di CodeRunner)]{
+  enhanced, breakable=false,
+  colback=warnbg, colframe=warnborder,
+  colbacktitle=warnborder, coltitle=white,
+  fonttitle=\sffamily\bfseries\footnotesize,
+  title={#1}, arc=2.5pt, boxrule=0.6pt,
+  top=3pt, bottom=3pt, left=6pt, right=6pt,
+  toptitle=2.5pt, bottomtitle=2.5pt,
+  before skip=4pt, after skip=4pt
+}
+
+\newtcolorbox{benarbox}[1][BENAR (Lulus di CodeRunner)]{
+  enhanced, breakable=false,
+  colback=okbg, colframe=okborder,
+  colbacktitle=okborder, coltitle=white,
+  fonttitle=\sffamily\bfseries\footnotesize,
+  title={#1}, arc=2.5pt, boxrule=0.6pt,
+  top=3pt, bottom=3pt, left=6pt, right=6pt,
+  toptitle=2.5pt, bottomtitle=2.5pt,
+  before skip=4pt, after skip=4pt
+}
+
+% Inline code helper
+\newcommand{\code}[1]{\texttt{\small\color{telkomdark}#1}}
+\newcommand{\titlecode}[1]{\texorpdfstring{\texttt{#1}}{#1}}
+
+\begin{document}
+
+% ==================== HALAMAN JUDUL ====================
+\frontmatter
+\begin{titlepage}
+  \centering
+  \vspace*{14mm}
+  {\color{telkomred}\rule{\textwidth}{3pt}}\par
+  \vspace{16mm}
+  {\sffamily\bfseries\fontsize{25}{31}\selectfont\color{slatenavy} Panduan Penulisan\par}
+  \vspace{3mm}
+  {\sffamily\bfseries\fontsize{28}{34}\selectfont\color{telkomred} Pseudocode Dasar\par}
+  \vspace{6mm}
+  {\sffamily\large\color{slategray} Panduan Mahasiswa untuk Praktikum \& CodeRunner LMS\par}
+  \vspace{14mm}
+  {\color{codeborder}\rule{0.55\textwidth}{0.8pt}}\par
+  \vspace{14mm}
+  \begin{tcolorbox}[
+    colback=softbg, colframe=codeborder, arc=4pt, boxrule=0.6pt,
+    width=0.84\textwidth, halign=center, top=9pt, bottom=9pt
+  ]
+    \sffamily\small\color{slatenavy}
+    \textbf{Mata Kuliah:} Pengenalan Pemrograman / Algoritma \& Pemrograman\\[4pt]
+    Disusun agar mahasiswa dapat menulis pseudocode yang rapi, benar, dan langsung lolos pengujian otomatis di \textbf{CodeRunner (LMS)}.
+  \end{tcolorbox}
+  \vfill
+  {\sffamily\bfseries\large\color{slatenavy} Fakultas Informatika\par}
+  \vspace{2mm}
+  {\sffamily\normalsize\color{telkomred} Telkom University\par}
+  \vspace{4mm}
+  {\sffamily\small\color{slategray} Edisi 2026\par}
+  \vspace{6mm}
+  {\color{telkomred}\rule{\textwidth}{2pt}}\par
+\end{titlepage}
+
+% ==================== PRAKATA ====================
+\chapter*{Prakata}
+\addcontentsline{toc}{chapter}{Prakata}
+
+Buku kecil ini ditujukan bagi mahasiswa semester awal yang sedang mengambil mata kuliah Pengenalan Pemrograman atau Algoritma dan Pemrograman di Fakultas Informatika, Telkom University. Sesuai silabus perkuliahan, buku ini membahas cara penulisan pseudocode dasar mulai dari struktur program, output, variabel, tipe data, konstanta, komentar, input, operator, hingga struktur kontrol perulangan dan percabangan.
+
+Berbeda dengan penulisan pseudocode bebas di atas kertas, pada perkuliahan ini jawaban pseudocode mahasiswa diuji secara otomatis melalui \textbf{CodeRunner pada LMS}. Karena sistem penilaian otomatis memeriksa tata bahasa, tipe data, hingga kerapian indentasi secara ketat, kesalahan kecil seperti menyalin simbol panah dari slide atau mencampur spasi dengan Tab dapat menyebabkan jawaban gagal dijalankan.
+
+Oleh karena itu, seluruh aturan penulisan dan contoh program di dalam buku ini disusun langsung mengikuti aturan yang diterima oleh sistem CodeRunner. Setiap contoh program dapat langsung dijadikan acuan penulisan jawaban tanpa perlu menebak-nebak sintaks yang benar.
+
+Pada bagian akhir buku juga disediakan bab khusus mengenai \textbf{kesalahan yang paling sering terjadi di CodeRunner} beserta contoh \textit{Salah vs Benar} dan daftar periksa singkat sebelum menekan tombol \textbf{Check}.
+
+Selamat belajar dan berlatih!
+
+\tableofcontents
+
+\mainmatter
+
+% =====================================================================
+\chapter{Aturan Dasar Menulis Pseudocode di CodeRunner}
+% =====================================================================
+
+\section{Struktur Wajib Program}
+
+Setiap jawaban pseudocode yang ditulis di CodeRunner \textbf{wajib} memiliki empat bagian utama yang berurutan: \code{program}, \code{kamus}, \code{algoritma}, dan \code{endprogram}.
+
+\begin{tcolorbox}[colback=codebg,colframe=codeborder,arc=3pt,boxrule=0.5pt,top=4pt,bottom=4pt,left=6pt,right=6pt]
+\begin{lstlisting}[style=dapraw]
+program NamaProgram
+kamus
+    { tempat mendeklarasikan konstanta dan variabel }
+algoritma
+    { tempat menuliskan langkah-langkah instruksi }
+endprogram
+\end{lstlisting}
+\end{tcolorbox}
+
+\begin{itemize}
+  \item \textbf{\code{program NamaProgram}}: baris pertama yang memberi nama program (tanpa spasi, misalnya \code{HitungLuas}).
+  \item \textbf{\code{kamus}}: bagian deklarasi variabel dan konstanta. Bagian ini \textbf{tetap wajib ditulis} meskipun program tidak memakai variabel (boleh dibiarkan kosong atau diberi komentar \code{\{ tidak ada kamus \}}).
+  \item \textbf{\code{algoritma}}: berisi langkah-langkah instruksi yang akan dijalankan berurutan dari atas ke bawah.
+  \item \textbf{\code{endprogram}}: penanda akhir program.
+\end{itemize}
+
+\section{Lima Aturan Emas Agar Tidak Error di CodeRunner}
+
+Sebelum mulai mengerjakan soal di CodeRunner, biasakan mengikuti lima aturan berikut:
+
+\begin{enumerate}
+  \item \textbf{Ketik panah assignment dengan \code{<-} (atau panah $\leftarrow$).} Disarankan mengetik \code{<-} langsung dari keyboard. Hindari menyalin tanda kutip lengkung `` '' dari slide PDF/Word karena sistem CodeRunner akan menolaknya sebagai karakter ilegal.
+  \item \textbf{Gunakan indentasi spasi yang konsisten (disarankan 4 spasi).} Indentasi menentukan isi blok di dalam \code{algoritma}, \code{if}, \code{for}, \code{while}, \code{repeat}, dan \code{case}. Jika baris pertama di \code{algoritma} menjorok 4 spasi, maka isi blok di dalamnya harus 8 spasi, blok di dalamnya lagi 12 spasi, dan seterusnya. \textbf{Jangan mencampur spasi dengan tombol Tab.}
+  \item \textbf{Satu baris untuk satu perintah.} Jangan menulis dua pernyataan dalam satu baris yang sama.
+  \item \textbf{Konsisten memakai satu gaya.} Jangan mencampur gaya komentar (\code{\{ \}} dengan \code{//}) atau gaya assignment (\code{<-} dengan \code{:=}) di dalam satu jawaban.
+  \item \textbf{Semua variabel wajib dideklarasikan dan diberi nilai sebelum dipakai.} Nama variabel membedakan huruf besar dan kecil (\code{Nilai} berbeda dengan \code{nilai}).
+\end{enumerate}
+
+\begin{tipsbox}[Tips Penulisan Kata Kunci]
+Gunakan huruf kecil secara konsisten untuk semua kata kunci (\code{program}, \code{kamus}, \code{algoritma}, \code{input}, \code{output}, \code{if}, \code{then}, \code{endif}, \code{endprogram}) agar kode rapi dan mudah dibaca.
+\end{tipsbox}
+
+% =====================================================================
+\chapter{Output}
+% =====================================================================
+
+Untuk mencetak hasil ke layar, gunakan perintah \code{output(...)}. Hal penting yang perlu diingat tentang \code{output(...)} di CodeRunner:
+\begin{itemize}
+  \item Setiap satu perintah \code{output(...)} selalu otomatis diakhiri dengan \textbf{pindah baris (enter)}.
+  \item Jika mencetak lebih dari satu nilai sekaligus dengan koma (misalnya \code{output(a, b)}), sistem otomatis memberi \textbf{satu spasi} di antara keduanya.
+  \item Bilangan desimal (\code{real}) akan selalu dicetak dengan \textbf{7 angka di belakang koma} (misalnya \code{3.1400000}).
+\end{itemize}
+
+\begin{programbox}{Program 1. Mencetak teks (string) ``Hello, World!''}
+\begin{lstlisting}[style=dapraw]
+program HelloWorld
+kamus
+    { tidak ada kamus }
+algoritma
+    output("Hello, World!")
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hello, World!
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 2. Mencetak teks melalui variabel}
+\begin{lstlisting}[style=dapraw]
+program HelloWorldVar
+kamus
+    a : string
+algoritma
+    a <- "Hello, World!"
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hello, World!
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 3. Mencetak bilangan bulat}
+\begin{lstlisting}[style=dapraw]
+program BilanganBulat
+kamus
+    { tidak ada kamus }
+algoritma
+    output(1)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+1
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 4. Mencetak bilangan real (desimal)}
+\begin{lstlisting}[style=dapraw]
+program BilanganReal
+kamus
+    { tidak ada kamus }
+algoritma
+    output(3.14)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+3.1400000
+\end{lstlisting}
+\end{programbox}
+
+\begin{catatanbox}[Tampilan Bilangan \titlecode{real}]
+Jangan kaget jika output bilangan \code{real} di CodeRunner muncul sebagai \code{3.1400000} (tujuh angka di belakang koma). Itu memang perilaku normal sistem.
+\end{catatanbox}
+
+Untuk mencetak satu karakter, gunakan tanda petik tunggal \code{'...'}. Sedangkan untuk teks (\code{string}), gunakan tanda petik ganda \code{"..."}.
+
+\begin{programbox}{Program 5. Mencetak satu karakter}
+\begin{lstlisting}[style=dapraw]
+program CetakKarakter
+kamus
+    { tidak ada kamus }
+algoritma
+    output('A')
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+A
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 6. Mencetak beberapa nilai dalam satu baris}
+\begin{lstlisting}[style=dapraw]
+program MultiOutput
+kamus
+    n : integer
+    r : real
+    b : boolean
+algoritma
+    n <- 100
+    r <- 3.14
+    b <- true
+    output("Total:", n, r, b)
+    output("Selesai")
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Total: 100 3.1400000 true
+Selesai
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Variabel dan Tipe Data}
+% =====================================================================
+
+Variabel dideklarasikan pada bagian \code{kamus} dengan menuliskan nama variabel diikuti tanda titik dua (\code{:}) dan tipe datanya. Terdapat \textbf{5 tipe data dasar} yang dapat digunakan:
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth}}
+\toprule
+\textbf{\sffamily Tipe Data} & \textbf{\sffamily Kegunaan} & \textbf{\sffamily Contoh Nilai} \\
+\midrule
+\code{integer} & Bilangan bulat (positif, negatif, nol) & \code{0}, \code{4}, \code{-15} \\
+\code{real} & Bilangan desimal / pecahan & \code{2.5}, \code{3.14}, \code{-0.5} \\
+\code{char} / \code{character} & Satu karakter tunggal & \code{'A'}, \code{'z'}, \code{'9'} \\
+\code{string} & Teks / kumpulan karakter & \code{"Halo"}, \code{"Telkom"} \\
+\code{boolean} & Nilai kebenaran logika & \code{true}, \code{false} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{peringatanbox}[Aturan Penting Variabel di CodeRunner]
+\begin{enumerate}
+  \item Jangan gunakan tipe \code{float} atau \code{bool} karena tidak dikenali. Gunakan \code{real} dan \code{boolean}.
+  \item Nama variabel tidak boleh sama dengan kata kunci pseudocode (misalnya jangan menamai variabel \code{input}, \code{output}, \code{for}, \code{if}, \code{and}, \code{mod}, \code{div}).
+  \item Nama variabel tidak boleh dideklarasikan dua kali di \code{kamus}.
+  \item Variabel wajib diisi nilai (lewat \code{<-}, \code{input}, atau nilai awal di \code{kamus}) sebelum nilainya dibaca atau dicetak.
+\end{enumerate}
+\end{peringatanbox}
+
+\begin{programbox}{Program 7. Variabel bertipe bilangan bulat (\titlecode{integer})}
+\begin{lstlisting}[style=dapraw]
+program VarInteger
+kamus
+    bilangan : integer
+algoritma
+    bilangan <- 4
+    output(bilangan)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+4
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 8. Variabel bertipe bilangan desimal (\titlecode{real})}
+\begin{lstlisting}[style=dapraw]
+program VarReal
+kamus
+    bilangan : real
+algoritma
+    bilangan <- 2.5
+    output(bilangan)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+2.5000000
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 9. Variabel bertipe teks (\titlecode{string})}
+\begin{lstlisting}[style=dapraw]
+program VarString
+kamus
+    nama : string
+algoritma
+    nama <- "John Lennon"
+    output(nama)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+John Lennon
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 10. Variabel bertipe karakter (\titlecode{char})}
+\begin{lstlisting}[style=dapraw]
+program VarChar
+kamus
+    nilai : char
+algoritma
+    nilai <- 'A'
+    output(nilai)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+A
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 11. Variabel bertipe logika (\titlecode{boolean})}
+\begin{lstlisting}[style=dapraw]
+program VarBoolean
+kamus
+    ketemu, selesai : boolean
+algoritma
+    ketemu <- false
+    selesai <- true
+    output(ketemu)
+    output(selesai)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false
+true
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 12. Mendeklarasikan beberapa variabel sekaligus}
+\begin{lstlisting}[style=dapraw]
+program BanyakVariabel
+kamus
+    a, b : integer
+algoritma
+    a <- 1
+    b <- 2
+    output("Nilai a =", a, "b =", b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Nilai a = 1 b = 2
+\end{lstlisting}
+\end{programbox}
+
+Variabel juga boleh langsung diberi nilai awal pada saat deklarasi di bagian \code{kamus}.
+
+\begin{programbox}{Program 13. Memberi nilai awal variabel langsung di \titlecode{kamus}}
+\begin{lstlisting}[style=dapraw]
+program InisialisasiKamus
+kamus
+    total : integer <- 9000
+    a, b, c : integer <- 5
+    flag : boolean <- true
+algoritma
+    output(total)
+    output(a, b, c)
+    output(flag)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+9000
+5 5 5
+true
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 14. Konversi otomatis antara \titlecode{integer} dan \titlecode{real}}
+\begin{lstlisting}[style=dapraw]
+program KonversiNilaiAwal
+kamus
+    x : real <- 5
+    y : integer <- 7.9
+algoritma
+    output(x)
+    output(y)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+5.0000000
+7
+\end{lstlisting}
+\end{programbox}
+
+\begin{catatanbox}[Pemotongan Desimal]
+Saat nilai \code{real} seperti \code{7.9} dimasukkan ke variabel \code{integer}, bagian di belakang koma langsung \textbf{dipotong} menjadi \code{7} (bukan dibulatkan ke \code{8}).
+\end{catatanbox}
+
+% =====================================================================
+\chapter{Konstanta}
+% =====================================================================
+
+Konstanta digunakan untuk menyimpan nilai tetap yang tidak berubah sepanjang program (misalnya nilai $\pi$ atau batas maksimum). Deklarasi konstanta ditulis di bagian \code{kamus} menggunakan kata kunci \code{constant} dan \textbf{wajib mencantumkan tipe datanya}:
+
+\begin{tcolorbox}[colback=codebg,colframe=codeborder,arc=3pt,boxrule=0.5pt,top=4pt,bottom=4pt,left=6pt,right=6pt]
+\begin{lstlisting}[style=dapraw]
+constant NAMA_KONSTANTA : tipe <- nilai
+\end{lstlisting}
+\end{tcolorbox}
+
+Nilai konstanta tidak boleh diubah lagi di dalam bagian \code{algoritma}.
+
+\begin{programbox}{Program 15. Konstanta bertipe \titlecode{real}}
+\begin{lstlisting}[style=dapraw]
+program KonstantaReal
+kamus
+    constant pi : real <- 3.14
+    radius : real
+algoritma
+    radius <- 10
+    output(2 * pi * radius)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+62.8000000
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 16. Konstanta bertipe \titlecode{integer}}
+\begin{lstlisting}[style=dapraw]
+program KonstantaInteger
+kamus
+    constant MAXTINGGI : integer <- 170
+    tinggi : integer
+algoritma
+    tinggi <- 165
+    output(MAXTINGGI - tinggi)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Komentar}
+% =====================================================================
+
+Komentar adalah catatan penjelasan di dalam kode yang diabaikan saat program dijalankan. Cara standar menulis komentar pada pseudocode adalah dengan kurung kurawal \code{\{ ... \}} (bisa satu baris maupun beberapa baris). Selain itu, tanda \code{// ...} juga bisa dipakai untuk komentar satu baris.
+
+\begin{peringatanbox}[Jangan Mencampur Gaya Komentar!]
+Pilih \textbf{satu} gaya komentar saja dalam satu program (disarankan selalu \code{\{ ... \}}). Jika Anda memakai \code{\{ ... \}} sekaligus \code{// ...} di dalam jawaban yang sama, CodeRunner akan langsung mengeluarkan error.
+\end{peringatanbox}
+
+\begin{programbox}{Program 17. Komentar satu baris}
+\begin{lstlisting}[style=dapraw]
+program KomentarSatuBaris
+kamus
+    a : integer
+algoritma
+    input(a) { membaca data }
+    output(a) { mencetak data }
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 18. Komentar lebih dari satu baris}
+\begin{lstlisting}[style=dapraw]
+program KomentarMultiBaris
+{ program ini akan membaca masukan
+  berupa bilangan bulat dan mencetaknya
+  di layar }
+kamus
+    a : integer
+algoritma
+    input(a)
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 19. Komentar alternatif menggunakan \titlecode{//}}
+\begin{lstlisting}[style=dapraw]
+program KomentarGarisMiring
+kamus
+    a : integer // menyimpan bilangan bulat
+algoritma
+    a <- 10 // memberi nilai awal
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+10
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Input dan Output}
+% =====================================================================
+
+Untuk membaca masukan dari pengguna (atau dari \textit{test case} di CodeRunner), gunakan perintah \code{input(...)}. Beberapa variabel dapat dibaca sekaligus dengan memisahkannya memakai koma, misalnya \code{input(a, b)}.
+
+\begin{programbox}{Program 20. Input dan output bilangan bulat}
+\begin{lstlisting}[style=dapraw]
+program IOInteger
+kamus
+    a : integer
+algoritma
+    input(a)
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 21. Input dan output bilangan real}
+\begin{lstlisting}[style=dapraw]
+program IOReal
+kamus
+    a : real
+algoritma
+    input(a)
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+5.5
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+5.5000000
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 22. Input dan output string (satu kata)}
+\begin{lstlisting}[style=dapraw]
+program IOString
+kamus
+    a : string
+algoritma
+    input(a)
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+Telkom
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Telkom
+\end{lstlisting}
+\end{programbox}
+
+Input \code{string} berhenti membaca saat menemui spasi. Jadi jika masukannya \code{"Telkom University"}, variabel \code{a} hanya akan menerima kata \code{"Telkom"}.
+
+\begin{programbox}{Program 23. Input string yang mengandung spasi}
+\begin{lstlisting}[style=dapraw]
+program IOStringSpasi
+kamus
+    a : string
+algoritma
+    input(a)
+    output(a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+Telkom University
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Telkom
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 24. Input dan output karakter (\titlecode{char})}
+\begin{lstlisting}[style=dapraw]
+program IOChar
+kamus
+    a, b : char
+algoritma
+    input(a, b)
+    output(a, b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+qw
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+q w
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 25. Input dan output \titlecode{boolean}}
+\begin{lstlisting}[style=dapraw]
+program IOBoolean
+kamus
+    a, b : boolean
+algoritma
+    input(a, b)
+    output(b, a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+true false
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false true
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Operator}
+% =====================================================================
+
+\section{Operator Assignment (Penugasan)}
+
+Operator assignment digunakan untuk menyimpan suatu nilai ke dalam variabel. Gunakan tanda \code{<-} secara konsisten di seluruh program.
+
+\begin{programbox}{Program 26. Assignment penjumlahan dua bilangan}
+\begin{lstlisting}[style=dapraw]
+program OpAssignment
+kamus
+    a, b, c : integer
+algoritma
+    input(a, b)
+    c <- a + b
+    output(c)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+3
+\end{lstlisting}
+\end{programbox}
+
+\section{Operator Aritmatika}
+
+Operator aritmatika yang tersedia adalah penjumlahan (\code{+}), pengurangan (\code{-}), perkalian (\code{*}), pembagian desimal (\code{/}), pembagian bulat (\code{div}), dan sisa bagi (\code{mod}).
+
+\begin{peringatanbox}[Hal Penting pada Pembagian, Modulo, dan Pangkat]
+\begin{itemize}
+  \item Operator \code{/} \textbf{selalu menghasilkan bilangan \code{real}} (misal \code{1 / 2} menghasilkan \code{0.5000000}).
+  \item Operator \code{div} dan \code{mod} \textbf{hanya boleh dipakai untuk \code{integer}} (jangan dipakai pada \code{real}, dan jangan menulis \code{\%}).
+  \item Tidak ada operator pangkat (\code{**} atau \code{\textasciicircum}). Hati-hati: tanda \code{\textasciicircum} bukan pangkat! Untuk menghitung $a^2$ tulis \code{a * a}, dan untuk pangkat umum gunakan perulangan \code{for}.
+\end{itemize}
+\end{peringatanbox}
+
+\begin{programbox}{Program 27. Penjumlahan (\titlecode{+})}
+\begin{lstlisting}[style=dapraw]
+program OpTambah
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a + b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+3
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 28. Pengurangan (\titlecode{-})}
+\begin{lstlisting}[style=dapraw]
+program OpKurang
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a - b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+-1
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 29. Perkalian (\titlecode{*})}
+\begin{lstlisting}[style=dapraw]
+program OpKali
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a * b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+2
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 30. Pembagian bilangan real (\titlecode{/})}
+\begin{lstlisting}[style=dapraw]
+program OpBagiReal
+kamus
+    a, b : real
+algoritma
+    input(a, b)
+    output(a / b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+0.5000000
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 31. Pembagian bilangan bulat (\titlecode{div})}
+\begin{lstlisting}[style=dapraw]
+program OpDiv
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a div b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+7 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+3
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 32. Sisa pembagian (\titlecode{mod})}
+\begin{lstlisting}[style=dapraw]
+program OpMod
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a mod b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+7 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+1
+\end{lstlisting}
+\end{programbox}
+
+\section{Operator Perbandingan (Relasi)}
+
+Operasi perbandingan menghasilkan nilai \code{boolean} (\code{true} atau \code{false}). Operator yang digunakan adalah \code{<}, \code{<=}, \code{>}, \code{>=}, \code{==} (sama dengan), dan \code{!=} (tidak sama dengan).
+
+\begin{catatanbox}[Bedakan \titlecode{==} dengan \titlecode{<-}]
+Untuk memeriksa kesamaan dua nilai, \textbf{selalu gunakan \code{==}} (dua tanda sama dengan), bukan \code{=} tunggal. Untuk tidak sama dengan, selalu gunakan \code{!=}.
+\end{catatanbox}
+
+\begin{programbox}{Program 33. Lebih kecil dari (\titlecode{<})}
+\begin{lstlisting}[style=dapraw]
+program OpLT
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a < b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+true
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 34. Lebih kecil dari atau sama dengan (\titlecode{<=})}
+\begin{lstlisting}[style=dapraw]
+program OpLEQ
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a <= b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+true
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 35. Lebih besar dari (\titlecode{>})}
+\begin{lstlisting}[style=dapraw]
+program OpGT
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a > b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 36. Lebih besar dari atau sama dengan (\titlecode{>=})}
+\begin{lstlisting}[style=dapraw]
+program OpGEQ
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a >= b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 37. Sama dengan (\titlecode{==})}
+\begin{lstlisting}[style=dapraw]
+program OpEQ
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a == b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 38. Tidak sama dengan (\titlecode{!=})}
+\begin{lstlisting}[style=dapraw]
+program OpNEQ
+kamus
+    a, b : integer
+algoritma
+    input(a, b)
+    output(a != b)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+true
+\end{lstlisting}
+\end{programbox}
+
+\section{Operator Logika}
+
+Operator logika digunakan untuk menggabungkan atau membalik nilai \code{boolean}: \code{and} (dan), \code{or} (atau), dan \code{not} (negasi).
+
+\begin{programbox}{Program 39. Operasi logika \titlecode{and}, \titlecode{or}, dan \titlecode{not}}
+\begin{lstlisting}[style=dapraw]
+program OpLogika
+kamus
+    a, b : boolean
+algoritma
+    input(a, b)
+    output(a and b)
+    output(a or b)
+    output(not a)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+true false
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false
+true
+false
+\end{lstlisting}
+\end{programbox}
+
+Beberapa kondisi dapat digabungkan secara berantai menggunakan \code{and} atau \code{or}. Biasakan memberi tanda kurung \code{(...)} pada setiap perbandingan, terutama jika Anda mencampur \code{and} dan \code{or} dalam satu ekspresi.
+
+\begin{programbox}{Program 40. Menggabungkan beberapa kondisi secara berantai}
+\begin{lstlisting}[style=dapraw]
+program LogikaBerantai
+kamus
+    d1, d2, d3, d4 : integer
+    terurut : boolean
+algoritma
+    input(d1, d2, d3, d4)
+    terurut <- (d1 < d2) and (d2 < d3) and (d3 < d4)
+    output(terurut)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 2 3 4
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+true
+\end{lstlisting}
+\end{programbox}
+
+Pada \code{A and B}, jika \code{A} sudah bernilai \code{false}, maka \code{B} tidak akan dijalankan (\textit{short-circuit}). Fitur ini sangat berguna untuk mencegah pembagian dengan nol.
+
+\begin{programbox}{Program 41. Mencegah pembagian dengan nol memakai \titlecode{and}}
+\begin{lstlisting}[style=dapraw]
+program CegahBagiNol
+kamus
+    n : integer
+    hasil : boolean
+algoritma
+    input(n)
+    hasil <- (n != 0) and (10 div n == 1)
+    output(hasil)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+0
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+false
+\end{lstlisting}
+\end{programbox}
+
+\begin{tipsbox}[Urutan Prioritas Operator]
+Urutan pengerjaan dari paling tinggi ke rendah adalah: \code{(...)} dan \code{not} / minus unary $\rightarrow$ \code{*}, \code{/}, \code{div}, \code{mod} $\rightarrow$ \code{+}, \code{-} $\rightarrow$ perbandingan (\code{<}, \code{<=}, \code{>}, \code{>=}, \code{==}, \code{!=}) $\rightarrow$ \code{and}, \code{or}. Jika ragu, \textbf{selalu gunakan tanda kurung \code{(...)}} agar urutan perhitungan pasti sesuai keinginan Anda.
+\end{tipsbox}
+
+% =====================================================================
+\chapter{Perulangan}
+% =====================================================================
+
+Terdapat tiga jenis perulangan yang dapat digunakan: \code{for}, \code{while}, dan \code{repeat-until}.
+
+\section{Perulangan \titlecode{for-to-do}, \titlecode{for-downto-do}, dan \titlecode{step}}
+
+Perulangan \code{for-to-do} secara default menaikkan nilai pencacah sebesar \textbf{+1} setiap putaran, sedangkan \code{for-downto-do} menurunkannya sebesar \textbf{-1}. Jika ingin melompat lebih dari 1, tambahkan klausa \code{step <nilai>} (bertipe \code{integer}). Variabel pencacah, batas akhir, dan nilai \code{step} harus bertipe \code{integer}.
+
+\begin{programbox}{Program 42. Perulangan \titlecode{for-to-do}}
+\begin{lstlisting}[style=dapraw]
+program ForToDo
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    for i <- a to b do
+        output(i)
+    endfor
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 3
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+1
+2
+3
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 43. Perulangan \titlecode{for-downto-do}}
+\begin{lstlisting}[style=dapraw]
+program ForDowntoDo
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    for i <- a downto b do
+        output(i)
+    endfor
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+3 1
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+3
+2
+1
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 44. Perulangan \titlecode{for} dengan klausa \titlecode{step}}
+\begin{lstlisting}[style=dapraw]
+program ForStep
+kamus
+    i : integer
+algoritma
+    for i <- 1 to 10 step 2 do
+        output(i)
+    endfor
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+1
+3
+5
+7
+9
+\end{lstlisting}
+\end{programbox}
+
+\section{Perulangan \titlecode{while-do}}
+
+Perulangan \code{while} memeriksa kondisi \textbf{sebelum} menjalankan isi perulangan. Selama kondisi bernilai \code{true}, isi perulangan akan terus dijalankan.
+
+\begin{programbox}{Program 45. Perulangan \titlecode{while-do}}
+\begin{lstlisting}[style=dapraw]
+program WhileDo
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    i <- a
+    while i <= b do
+        output(i)
+        i <- i + 1
+    endwhile
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 3
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+1
+2
+3
+\end{lstlisting}
+\end{programbox}
+
+\section{Perulangan \titlecode{repeat-until}}
+
+Perulangan \code{repeat-until} menjalankan isi perulangan \textbf{minimal satu kali}, lalu memeriksa kondisi di bagian \code{until}. Perulangan akan \textbf{berhenti} begitu kondisi bernilai \code{true}.
+
+\begin{programbox}{Program 46. Perulangan \titlecode{repeat-until}}
+\begin{lstlisting}[style=dapraw]
+program RepeatUntil
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    i <- a
+    repeat
+        output(i)
+        i <- i + 1
+    until i > b
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 0
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+1
+\end{lstlisting}
+\end{programbox}
+
+\begin{peringatanbox}[Hal yang Tidak Boleh Dilakukan pada Perulangan]
+\begin{itemize}
+  \item Jangan menulis \code{while true do} atau \code{until false} --- kondisi literal konstan dianggap error.
+  \item Perintah \code{break} dan \code{continue} belum tersedia. Atur kondisi berhenti melalui variabel pada kondisi \code{while} atau \code{until}.
+  \item Pastikan \code{endfor}, \code{endwhile}, dan \code{until} sejajar kolom dengan \code{for}, \code{while}, dan \code{repeat}.
+\end{itemize}
+\end{peringatanbox}
+
+\section{Perulangan Bersarang (\textit{Nested Loop})}
+
+Di dalam sebuah perulangan, Anda dapat menuliskan perulangan lagi. Perhatikan indentasinya: setiap lapisan ke dalam harus bertambah satu tingkat indentasi (misalnya 4 spasi $\rightarrow$ 8 spasi $\rightarrow$ 12 spasi).
+
+\begin{programbox}{Program 47. Perulangan bersarang dengan \titlecode{for}}
+\begin{lstlisting}[style=dapraw]
+program NestedFor
+kamus
+    i, j : integer
+algoritma
+    for i <- 1 to 2 do
+        output("Baris", i)
+        for j <- 1 to 2 do
+            output("  Kolom", j)
+        endfor
+    endfor
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Baris 1
+  Kolom 1
+  Kolom 2
+Baris 2
+  Kolom 1
+  Kolom 2
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 48. Perulangan bersarang dengan \titlecode{while}}
+\begin{lstlisting}[style=dapraw]
+program NestedWhile
+kamus
+    i, j : integer
+algoritma
+    i <- 0
+    while i < 2 do
+        output("Satu")
+        j <- 0
+        while j < 2 do
+            output("Dua")
+            j <- j + 1
+        endwhile
+        i <- i + 1
+    endwhile
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Satu
+Dua
+Dua
+Satu
+Dua
+Dua
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Percabangan}
+% =====================================================================
+
+\section{Percabangan \titlecode{if}, \titlecode{if-else}, dan \titlecode{if-else if}}
+
+Struktur \code{if} digunakan untuk memilih aksi berdasarkan suatu kondisi \code{boolean}. Setiap blok \code{if} wajib ditutup dengan \code{endif} yang sejajar dengan \code{if}.
+
+\begin{programbox}{Program 49. Percabangan \titlecode{if}}
+\begin{lstlisting}[style=dapraw]
+program PercabanganIf
+kamus
+    a : integer
+algoritma
+    input(a)
+    if a > 6 then
+        output("Hello")
+    endif
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+9
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hello
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 50. Percabangan \titlecode{if-else}}
+\begin{lstlisting}[style=dapraw]
+program PercabanganIfElse
+kamus
+    a : integer
+algoritma
+    input(a)
+    if a > 6 then
+        output("Hello")
+    else
+        output("Hi")
+    endif
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+3
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hi
+\end{lstlisting}
+\end{programbox}
+
+Untuk beberapa cabang kondisi berurutan, tuliskan \code{else if <kondisi> then} dalam \textbf{satu baris yang sama} (atau gunakan \code{elif}).
+
+\begin{programbox}{Program 51. Percabangan \titlecode{if-else if}}
+\begin{lstlisting}[style=dapraw]
+program PercabanganElseIf
+kamus
+    a : integer
+algoritma
+    input(a)
+    if a > 6 then
+        output("Hello")
+    else if a < 6 then
+        output("Hi")
+    endif
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+3
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hi
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 52. Percabangan \titlecode{if-else if-else}}
+\begin{lstlisting}[style=dapraw]
+program PercabanganElseIfElse
+kamus
+    a : integer
+algoritma
+    input(a)
+    if a > 6 then
+        output("Hello")
+    else if a < 6 then
+        output("Hi")
+    else
+        output("Yes")
+    endif
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+6
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Yes
+\end{lstlisting}
+\end{programbox}
+
+\section{Percabangan \titlecode{depend on} dan \titlecode{case-of}}
+
+Jika terdapat banyak pilihan (lebih dari 3 cabang), Anda dapat menggunakan \code{depend on ... enddependon} sesuai standar kampus, atau \code{case ... of ... endcase}. Sintaks \code{depend on} mendukung \textbf{dua bentuk}:
+\begin{itemize}
+  \item \textbf{Berbasis nilai:} \code{depend on (a)} diikuti label nilai seperti \code{1 :}, \code{2 :}, \code{default :}.
+  \item \textbf{Berbasis kondisi:} \code{depend on} tanpa variabel di sampingnya, lalu tiap cabang menuliskan kondisi boolean seperti \code{a == 1 :}, \code{a >= 80 :}, \code{default :}.
+\end{itemize}
+
+\begin{programbox}{Program 53. Percabangan \titlecode{depend on} berbasis nilai}
+\begin{lstlisting}[style=dapraw]
+program DependOnNilai
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on (a)
+        1 : output("Hello")
+        2 : output("Hi")
+        3 : output("Hola")
+        default : output("No")
+    enddependon
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hello
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 54. Percabangan \titlecode{depend on} berbasis kondisi boolean}
+\begin{lstlisting}[style=dapraw]
+program DependOnKondisi
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on
+        a == 1 : output("Hello")
+        a == 2 : output("Hi")
+        a == 3 : output("Hola")
+        default : output("No")
+    enddependon
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+2
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Hi
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 55. Percabangan \titlecode{case-of} untuk karakter}
+\begin{lstlisting}[style=dapraw]
+program PercabanganCaseChar
+kamus
+    kode : char
+algoritma
+    input(kode)
+    case kode of
+        'A' : output("Sangat Baik")
+        'B' : output("Baik")
+        'C' : output("Cukup")
+        otherwise : output("Perlu Perbaikan")
+    endcase
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+B
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+Baik
+\end{lstlisting}
+\end{programbox}
+
+\section{Percabangan Bersarang (\textit{Nested If})}
+
+\begin{programbox}{Program 56. Percabangan bersarang (\titlecode{nested if})}
+\begin{lstlisting}[style=dapraw]
+program PercabanganBersarang
+kamus
+    umur : integer
+algoritma
+    input(umur)
+    if umur <= 18 then
+        if umur <= 10 then
+            output("anak-anak")
+        else
+            output("remaja")
+        endif
+    else
+        output("non remaja/anak-anak")
+    endif
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+5
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+anak-anak
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Perulangan dan Percabangan}
+% =====================================================================
+
+Pada persoalan nyata di praktikum dan tugas CodeRunner, perulangan dan percabangan sering digabungkan bersama. Berikut tiga contoh pola soal yang umum ditemui.
+
+\begin{programbox}{Program 57. Mencetak bilangan genap dalam rentang $[a, b]$}
+\begin{lstlisting}[style=dapraw]
+program BilanganGenap
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    for i <- a to b do
+        if i mod 2 == 0 then
+            output(i)
+        endif
+    endfor
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+1 5
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+2
+4
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 58. Menjumlahkan bilangan positif hingga masukan \titlecode{0}}
+\begin{lstlisting}[style=dapraw]
+program AkumulasiPositif
+kamus
+    x, total : integer
+algoritma
+    total <- 0
+    input(x)
+    while x != 0 do
+        if x > 0 then
+            total <- total + x
+        endif
+        input(x)
+    endwhile
+    output(total)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+5 -2 10 -4 3 0
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+18
+\end{lstlisting}
+\end{programbox}
+
+\begin{programbox}{Program 59. Menentukan indeks nilai huruf}
+\begin{lstlisting}[style=dapraw]
+program KalkulatorNilai
+kamus
+    constant KKM : real <- 75.0
+    nilai : real
+    status : char
+algoritma
+    input(nilai)
+    if nilai >= 90.0 then
+        status <- 'A'
+    else if nilai >= 80.0 then
+        status <- 'B'
+    else if nilai >= KKM then
+        status <- 'C'
+    else
+        status <- 'D'
+    endif
+    output(status)
+endprogram
+\end{lstlisting}
+\tcblower
+\textbf{\sffamily\footnotesize Input:}
+\begin{lstlisting}[style=iocode]
+77
+\end{lstlisting}
+\vspace{2pt}\textbf{\sffamily\footnotesize Output:}
+\begin{lstlisting}[style=iocode]
+C
+\end{lstlisting}
+\end{programbox}
+
+% =====================================================================
+\chapter{Panduan Menghindari Error di CodeRunner}
+% =====================================================================
+
+Bab ini merangkum kesalahan paling umum yang membuat jawaban mahasiswa gagal saat menekan tombol \textbf{Check} di CodeRunner, lengkap dengan perbaikannya.
+
+\section{Kesalahan yang Paling Sering Terjadi (Salah vs Benar)}
+
+\textbf{1. Lupa menutup blok (\code{endif} / \code{endfor} / \code{enddependon}) atau mencampur gaya komentar}
+
+\begin{salahbox}[SALAH --- Mencampur gaya komentar \{\} dan // dalam satu file]
+\begin{lstlisting}[style=dapraw]
+program Contoh
+kamus
+    x : integer { deklarasi x }
+algoritma
+    x <- 5 // isi nilai x
+    output(x)
+endprogram
+\end{lstlisting}
+\end{salahbox}
+
+\begin{benarbox}[BENAR --- Konsisten memakai satu gaya komentar saja]
+\begin{lstlisting}[style=dapraw]
+program Contoh
+kamus
+    x : integer { deklarasi x }
+algoritma
+    x <- 5 { isi nilai x }
+    output(x)
+endprogram
+\end{lstlisting}
+\end{benarbox}
+
+\textbf{2. Indentasi tidak konsisten di dalam blok}
+
+\begin{salahbox}[SALAH --- Baris kedua di dalam if berbeda jarak spasinya]
+\begin{lstlisting}[style=dapraw]
+    if a > 0 then
+        output(a)
+      a <- a - 1
+    endif
+\end{lstlisting}
+\end{salahbox}
+
+\begin{benarbox}[BENAR --- Semua baris dalam blok memiliki jarak spasi sama]
+\begin{lstlisting}[style=dapraw]
+    if a > 0 then
+        output(a)
+        a <- a - 1
+    endif
+\end{lstlisting}
+\end{benarbox}
+
+\newpage
+\textbf{3. Tertukar antara \code{=} dan \code{==}, atau memakai \code{\%} / \code{float} / \code{bool}}
+
+\begin{salahbox}[SALAH --- Memakai tipe bool, operator \%, dan = untuk perbandingan]
+\begin{lstlisting}[style=dapraw]
+kamus
+    genap : bool
+    x : integer
+algoritma
+    input(x)
+    genap <- (x % 2 = 0)
+\end{lstlisting}
+\end{salahbox}
+
+\begin{benarbox}[BENAR --- Memakai boolean, mod, dan ==]
+\begin{lstlisting}[style=dapraw]
+kamus
+    genap : boolean
+    x : integer
+algoritma
+    input(x)
+    genap <- (x mod 2 == 0)
+\end{lstlisting}
+\end{benarbox}
+
+\textbf{4. Memakai variabel sebelum diberi nilai awal}
+
+\begin{salahbox}[SALAH --- Variabel total langsung ditambah sebelum diisi 0]
+\begin{lstlisting}[style=dapraw]
+algoritma
+    for i <- 1 to 5 do
+        total <- total + i
+    endfor
+\end{lstlisting}
+\end{salahbox}
+
+\begin{benarbox}[BENAR --- Beri nilai awal total <- 0 terlebih dahulu]
+\begin{lstlisting}[style=dapraw]
+algoritma
+    total <- 0
+    for i <- 1 to 5 do
+        total <- total + i
+    endfor
+\end{lstlisting}
+\end{benarbox}
+
+\section{Membaca Pesan Error CodeRunner dan Solusinya}
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth}}
+\toprule
+\textbf{\sffamily Pesan Error yang Muncul} & \textbf{\sffamily Arti / Penyebab} & \textbf{\sffamily Cara Memperbaiki} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\sffamily Pesan Error yang Muncul} & \textbf{\sffamily Arti / Penyebab} & \textbf{\sffamily Cara Memperbaiki} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\code{Illegal hidden character} & Ada simbol hasil copy-paste (seperti $\leftarrow$ atau tanda kutip lengkung) & Ketik ulang panah dengan \code{<-} dan kutip \code{"} / \code{'} langsung dari keyboard \\
+\code{Inconsistent block indentation} & Spasi indentasi tidak rapi atau mencampur Tab dan spasi & Gunakan 4 spasi per tingkat secara konsisten \\
+\code{Don't mix ...} & Mencampur gaya komentar (\code{\{\}} dan \code{//}) atau assignment (\code{<-} dan \code{:=}) & Pilih satu gaya saja untuk seluruh jawaban \\
+\code{Must be at the beginning of line} & Ada dua perintah ditulis di satu baris yang sama & Pisahkan masing-masing perintah ke baris baru \\
+\code{variable ... is not defined} & Variabel belum ditulis di \code{kamus} atau salah huruf besar/kecil & Tambahkan ke \code{kamus} dan samakan persis ejaannya \\
+\code{already declared} & Ada dua variabel/konstanta dengan nama sama & Hapus yang ganda atau ubah salah satu namanya \\
+\code{Type mismatch in assignment} & Tipe data sisi kiri dan kanan \code{<-} tidak cocok & Periksa kembali tipe variabel dan ekspresinya \\
+\code{Illegal operation for real type} & Memakai \code{div} atau \code{mod} pada tipe \code{real} & Ganti ke \code{/}, atau ubah variabel ke \code{integer} \\
+\code{endif / endfor / endwhile expected} & Lupa menutup blok atau penutup tidak sejajar & Tambahkan penutup blok sejajar dengan pembukanya \\
+\code{Infinite loop!} / \code{Loop never entered!} & Kondisi \code{while}/\code{repeat} ditulis \code{true} atau \code{false} langsung & Ganti dengan perbandingan memakai variabel \\
+\code{Illegal access to uninitialized variable} & Variabel dibaca/dicetak sebelum diisi nilai & Isi nilai awal dulu lewat \code{<-} atau \code{input(...)} \\
+\code{Illegal division by zero} & Membagi atau modulo dengan angka \code{0} & Pastikan pembagi tidak bernilai \code{0} \\
+\end{longtable}
+\normalsize
+
+\section{Checklist Cepat Sebelum Klik \textit{Check} di CodeRunner}
+
+\begin{tipsbox}[8 Poin Pemeriksaan Sebelum Mengumpulkan Jawaban]
+\begin{enumerate}
+  \item Apakah sudah lengkap 4 bagian: \code{program}, \code{kamus}, \code{algoritma}, \code{endprogram}?
+  \item Apakah semua panah assignment diketik dengan \code{<-} (bukan copy-paste)?
+  \item Apakah indentasi rapi (4 spasi per blok, tanpa Tab)?
+  \item Apakah semua variabel sudah dideklarasikan di \code{kamus} dan sudah diberi nilai awal sebelum dipakai?
+  \item Apakah sudah menggunakan \code{==} dan \code{!=} untuk perbandingan (bukan \code{=})?
+  \item Apakah pembagian bulat memakai \code{div} dan sisa bagi memakai \code{mod} (bukan \code{\%})?
+  \item Apakah setiap \code{if}, \code{for}, \code{while}, \code{depend on}, dan \code{case} sudah ditutup dengan \code{endif}, \code{endfor}, \code{endwhile}, \code{enddependon}, \code{endcase} sejajar kolom?
+  \item Apakah gaya komentar (\code{\{ \}} atau \code{//}) sudah konsisten di seluruh jawaban?
+\end{enumerate}
+\end{tipsbox}
+
+\end{document}

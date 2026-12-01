@@ -1,0 +1,6 @@
+program HelloWorld
+kamus
+    { tidak ada kamus }
+algoritma
+    output("Hello, World!")
+endprogram

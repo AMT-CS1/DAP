@@ -1,0 +1,8 @@
+program U1
+kamus
+    a, b : integer
+algoritma
+    a ← 7
+    b ← a + 3
+    output(b)
+endprogram

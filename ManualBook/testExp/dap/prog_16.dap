@@ -1,0 +1,8 @@
+program KonstantaInteger
+kamus
+    constant MAXTINGGI : integer <- 170
+    tinggi : integer
+algoritma
+    tinggi <- 165
+    output(MAXTINGGI - tinggi)
+endprogram

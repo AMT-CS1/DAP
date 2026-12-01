@@ -1,0 +1,6 @@
+program BilanganBulat
+kamus
+    { tidak ada kamus }
+algoritma
+    output(1)
+endprogram

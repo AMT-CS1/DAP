@@ -1,0 +1,7 @@
+program KomentarSlash
+kamus
+    a : integer // menyimpan bilangan bulat
+algoritma
+    a <- 10 // inisialisasi nilai
+    output(a)
+endprogram

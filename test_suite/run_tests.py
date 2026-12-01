@@ -1764,6 +1764,224 @@ algoritma
 endprogram
 """, "B", "Inconsistent block indentation", note="indentasi blok tidak konsisten")
 
+# ================= KATEGORI S (FOR ... STEP) =================
+T("S1","S","""
+program S1
+kamus
+    i : integer
+algoritma
+    for i <- 1 to 10 step 2 do
+        output(i)
+    endfor
+endprogram
+""", "A", "1\n3\n5\n7\n9", note="for-to dengan step konstanta")
+
+T("S2","S","""
+program S2
+kamus
+    i : integer
+algoritma
+    for i <- 10 downto 1 step 2 do
+        output(i)
+    endfor
+endprogram
+""", "A", "10\n8\n6\n4\n2", note="for-downto dengan step konstanta")
+
+T("S3","S","""
+program S3
+kamus
+    a, b, k, i : integer
+algoritma
+    input(a, b, k)
+    for i <- a to b step k do
+        output(i)
+    endfor
+endprogram
+""", "A", "0\n5\n10\n15", stdin="0 15 5", note="for-to dengan step variabel")
+
+T("S4","S","""
+program S4
+kamus
+    a, b, k, i : integer
+algoritma
+    input(a, b, k)
+    for i <- a downto b step k do
+        output(i)
+    endfor
+endprogram
+""", "A", "20\n15\n10\n5", stdin="20 5 5", note="for-downto dengan step variabel")
+
+T("S5","S","""
+program S5
+kamus
+    i : integer
+algoritma
+    for i <- 1 to 5 step 1.5 do
+        output(i)
+    endfor
+endprogram
+""", "B", "Forloop step must be integer", note="step bertipe real harus error")
+
+# ================= KATEGORI T (DEPEND ON & CASE/SWITCH) =================
+T("T1","T","""
+program T1
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on (a)
+        1 : output("Hello")
+        2 : output("Hi")
+        3 : output("Hola")
+        default : output("No")
+    enddependon
+endprogram
+""", "A", "Hello", stdin="1", note="depend on berbasis nilai gaya buku kampus")
+
+T("T2","T","""
+program T2
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on (a)
+        1 : output("Hello")
+        2 : output("Hi")
+        default : output("No")
+    enddependon
+endprogram
+""", "A", "No", stdin="9", note="depend on berbasis nilai masuk default")
+
+T("T3","T","""
+program T3
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on
+        a == 1 : output("Hello")
+        a == 2 : output("Hi")
+        a == 3 : output("Hola")
+        default : output("No")
+    enddependon
+endprogram
+""", "A", "Hi", stdin="2", note="depend on berbasis kondisi boolean gaya buku kampus")
+
+T("T4","T","""
+program T4
+kamus
+    nilai : integer
+algoritma
+    input(nilai)
+    depend on
+        nilai >= 80 :
+            output("A")
+        nilai >= 70 :
+            output("B")
+        otherwise :
+            output("C")
+    end depend on
+endprogram
+""", "A", "B", stdin="75", note="depend on berbasis kondisi multi-baris + end depend on")
+
+T("T5","T","""
+program T5
+kamus
+    x : integer
+algoritma
+    x <- 2
+    case x of
+        1 : output(100)
+        2 : output(200)
+        otherwise : output(999)
+    endcase
+endprogram
+""", "A", "200", note="case dengan label menjorok dan aksi sebaris")
+
+T("T6","T","""
+program T6
+kamus
+    x : integer
+algoritma
+    x <- 1
+    switch x of
+        1 : output("Satu")
+        default : output("Lain")
+    endswitch
+endprogram
+""", "A", "Satu", note="keyword switch ... endswitch")
+
+T("T7","T","""
+program T7
+kamus
+    a : integer
+algoritma
+    a <- 1
+    depend on (a)
+        1 : output("Hello")
+endprogram
+""", "B", "enddependon expected", note="depend on tanpa enddependon")
+
+T("T8","T","""
+program T8
+kamus
+    a : integer
+algoritma
+    a <- 1
+    depend on
+        a + 1 : output("Err")
+    enddependon
+endprogram
+""", "B", "Non boolean condition", note="depend on kondisi non-boolean")
+
+# ================= KATEGORI U (STANDAR KAMPUS: PANAH UNICODE, CONST =, STRING) =================
+T("U1","U","""
+program U1
+kamus
+    a, b : integer
+algoritma
+    a ← 7
+    b ← a + 3
+    output(b)
+endprogram
+""", "A", "10", note="assignment panah Unicode ← diterima scanner")
+
+T("U2","U","""
+program U2
+kamus
+    constant pi : real = 3.14
+    radius : real
+algoritma
+    radius <- 10
+    output(2 * pi * radius)
+endprogram
+""", "A", "62.8000000", forbid="Inconsistence keywords", note="constant pakai = dan algoritma pakai <- tanpa warning")
+
+T("U3","U","""
+program U3
+kamus
+    s1, s2, s3 : string
+algoritma
+    s1 <- "Telkom"
+    s2 <- "Telkom"
+    s3 <- "Bandung"
+    output(s1 == s2)
+    output(s1 != s3)
+    output(s1 == s3)
+endprogram
+""", "A", "true\ntrue\nfalse", note="perbandingan string == dan !=")
+
+T("U4","U","""
+program U4
+kamus
+    s1, s2 : string
+algoritma
+    s1 <- "Halo"
+    s2 <- "Dunia"
+    output(s1 + s2)
+endprogram
+""", "B", "Unimplemented string operation", note="konkatenasi string + harus lapor error")
+
 # =====================================================================
 # runner
 # =====================================================================

@@ -1,0 +1,14 @@
+program AkumulasiPositif
+kamus
+    x, total : integer
+algoritma
+    total <- 0
+    input(x)
+    while x != 0 do
+        if x > 0 then
+            total <- total + x
+        endif
+        input(x)
+    endwhile
+    output(total)
+endprogram

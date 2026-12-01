@@ -53,6 +53,7 @@ var symbols = map[string]string{
 	"endfor":      "$ENDFOR",
 	"to":          "$TO",
 	"downto":      "$DOWNTO",
+	"step":        "$STEP",
 	"if":          "$IF",
 	"then":        "$THEN",
 	"else":        "$ELSE",
@@ -61,7 +62,11 @@ var symbols = map[string]string{
 	"endif":       "$ENDIF",
 	"case":        "$CASE",
 	"of":          "$OF",
-	"switch":      "$SWITCH",
+	"switch":      "$CASE",
+	"depend":      "$DEPEND",
+	"on":          "$ON",
+	"enddependon": "$ENDDEPEND",
+	"enddepend":   "$ENDDEPEND",
 	"default":     "$DEFAULT",
 	"otherwise":   "$DEFAULT",
 	"endcase":     "$ENDCASE",
@@ -225,6 +230,10 @@ func isEOL(data byte) bool {
 	return data == '\r' || data == '\n'
 }
 
+func isUnicodeArrow(data []byte) bool {
+	return len(data) >= 3 && data[0] == 0xE2 && data[1] == 0x86 && data[2] == 0x90
+}
+
 func isWhitespace(data byte) bool {
 	illegal := data > 127
 	if illegal {
@@ -296,7 +305,7 @@ func tokenString(data []byte, atEOF bool) (advance int, token []byte, err error)
 	}
 
 	// after skipping whitespaces, collect a token
-	for ; skip < len && isWhitespace(data[skip]); skip++ {
+	for ; skip < len && !isUnicodeArrow(data[skip:]) && isWhitespace(data[skip]); skip++ {
 	}
 
 	// newline was found or file started, count spaces
@@ -329,6 +338,12 @@ func tokenString(data []byte, atEOF bool) (advance int, token []byte, err error)
 	tstart := skip
 	colno += tstart
 	switch {
+	case isUnicodeArrow(data[skip:]): // ← (UTF-8: E2 86 90)
+		checkAssgStyle(ARROW_ASSG)
+		skip += 3
+		advance = skip
+		token = data[tstart:skip]
+
 	case isLetter(data[skip]):
 		for skip++; skip < len && isLetterDigit(data[skip]); skip++ {
 		}
@@ -529,6 +544,9 @@ type Token struct {
 var keyUse = map[string]Token{}
 
 func checkKeyUse(t Token) {
+	if t.Typ == "$ASSG" {
+		return // assignment style consistency is enforced by checkAssgStyle
+	}
 	if keyUse[t.Typ].Val == "" {
 		keyUse[t.Typ] = Token{Val: t.Val, Lno: t.Lno, Cno: t.Cno}
 	} else if keyUse[t.Typ].Val != t.Val {

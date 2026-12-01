@@ -1,0 +1,8 @@
+program KonversiInisialisasi
+kamus
+    x : real <- 5
+    y : integer <- 7.9
+algoritma
+    output(x)
+    output(y)
+endprogram

@@ -1,0 +1,10 @@
+program KomentarMultiBaris
+{ program ini akan membaca masukan
+  berupa bilangan bulat dan mencetaknya
+  di layar }
+kamus
+    a : integer
+algoritma
+    input(a)
+    output(a)
+endprogram

@@ -1,0 +1,7 @@
+program OpNOT
+kamus
+    a : boolean
+algoritma
+    input(a)
+    output(not a)
+endprogram

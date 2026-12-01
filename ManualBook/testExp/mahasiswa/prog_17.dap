@@ -1,0 +1,7 @@
+program KomentarSatuBaris
+kamus
+    a : integer
+algoritma
+    input(a) { membaca data }
+    output(a) { mencetak data }
+endprogram

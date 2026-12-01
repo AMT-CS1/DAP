@@ -1,0 +1,7 @@
+program OpOR
+kamus
+    a, b : boolean
+algoritma
+    input(a, b)
+    output(a or b)
+endprogram

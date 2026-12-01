@@ -1,0 +1,10 @@
+program T6
+kamus
+    x : integer
+algoritma
+    x <- 1
+    switch x of
+        1 : output("Satu")
+        default : output("Lain")
+    endswitch
+endprogram

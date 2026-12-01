@@ -1,0 +1,7 @@
+program HelloWorldVar
+kamus
+    a : string
+algoritma
+    a <- "Hello, World!"
+    output(a)
+endprogram

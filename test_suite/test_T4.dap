@@ -1,0 +1,14 @@
+program T4
+kamus
+    nilai : integer
+algoritma
+    input(nilai)
+    depend on
+        nilai >= 80 :
+            output("A")
+        nilai >= 70 :
+            output("B")
+        otherwise :
+            output("C")
+    end depend on
+endprogram

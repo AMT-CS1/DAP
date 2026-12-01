@@ -1,0 +1,7 @@
+program VarReal
+kamus
+    bilangan : real
+algoritma
+    bilangan <- 2.5
+    output(bilangan)
+endprogram

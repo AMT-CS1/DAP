@@ -1,0 +1,7 @@
+program IOString
+kamus
+    a : string
+algoritma
+    input(a)
+    output(a)
+endprogram

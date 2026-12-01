@@ -1,0 +1,11 @@
+program NestedFor
+kamus
+    i, j : integer
+algoritma
+    for i <- 1 to 2 do
+        output("Baris", i)
+        for j <- 1 to 2 do
+            output("  Kolom", j)
+        endfor
+    endfor
+endprogram

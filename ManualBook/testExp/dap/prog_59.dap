@@ -1,0 +1,12 @@
+program PercabanganCaseChar
+kamus
+    kode : character
+algoritma
+    input(kode)
+    case kode of
+        'A' : output("Sangat Baik")
+        'B' : output("Baik")
+        'C' : output("Cukup")
+        otherwise : output("Perlu Perbaikan")
+    endcase
+endprogram

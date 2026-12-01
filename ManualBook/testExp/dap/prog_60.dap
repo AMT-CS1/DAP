@@ -1,0 +1,15 @@
+program PercabanganBersarang
+kamus
+    umur : integer
+algoritma
+    input(umur)
+    if umur <= 18 then
+        if umur <= 10 then
+            output("anak-anak")
+        else
+            output("remaja")
+        endif
+    else
+        output("non remaja/anak-anak")
+    endif
+endprogram

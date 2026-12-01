@@ -1,0 +1,11 @@
+program PercabanganElseIf
+kamus
+    a : integer
+algoritma
+    input(a)
+    if a > 6 then
+        output("Hello")
+    else if a < 6 then
+        output("Hi")
+    endif
+endprogram

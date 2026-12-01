@@ -80,6 +80,8 @@ const (
 	RGEQ   = 94  // stack[TOP-1] = rmem[TOP-1] >= rmem[TOP]; TOP--
 	REQ    = 95  // stack[TOP-1] = rmem[TOP-1] == rmem[TOP]; TOP--
 	RNEQ   = 96  // stack[TOP-1] = rmem[TOP-1] != rmem[TOP]; TOP--
+	SEQ    = 97  // stack[TOP-1] = smem[stack[TOP-1]] == smem[stack[TOP]]; TOP--
+	SNEQ   = 98  // stack[TOP-1] = smem[stack[TOP-1]] != smem[stack[TOP]]; TOP--
 	SAVEIP = 201 // push(IP)
 	COND   = 202 // if stack[TOP-1] then IP=stack[TOP]; TOP -= 2
 	NCOND  = 203 // if !stack[TOP-1] then IP=stack[TOP]; TOP -= 2
@@ -521,6 +523,12 @@ func Wemulate(srcFile string, steps int, chint chan<- os.Signal, chlog chan<- []
 			case RNEQ:
 				stack[top-1] = tf[rmem[top-1] != rmem[top]]
 				top--
+			case SEQ:
+				stack[top-1] = tf[smem[stack[top-1]] == smem[stack[top]]]
+				top--
+			case SNEQ:
+				stack[top-1] = tf[smem[stack[top-1]] != smem[stack[top]]]
+				top--
 			case INPI:
 				trace = append(trace, tagVal{C: 'I'})
 				traceStatus = traceInput
@@ -800,6 +808,12 @@ func Emulate(steps int) {
 		case RNEQ:
 			stack[top-1] = tf[rmem[top-1] != rmem[top]]
 			top--
+		case SEQ:
+			stack[top-1] = tf[smem[stack[top-1]] == smem[stack[top]]]
+			top--
+		case SNEQ:
+			stack[top-1] = tf[smem[stack[top-1]] != smem[stack[top]]]
+			top--
 		case INPI:
 			top++
 			fmt.Scan(&stack[top])
@@ -932,6 +946,8 @@ var sym2num = map[string]int{
 	"RGEQ":   94,
 	"REQ":    95,
 	"RNEQ":   96,
+	"SEQ":    97,
+	"SNEQ":   98,
 	"SAVEIP": 201,
 	"COND":   202,
 	"NCOND":  203,
@@ -1054,6 +1070,8 @@ var tok2sym = map[string]string{
 	"$RGEQ":   "RGEQ",
 	"$REQ":    "REQ",
 	"$RNEQ":   "RNEQ",
+	"$SEQ":    "SEQ",
+	"$SNEQ":   "SNEQ",
 	"$INPI":   "INPI",
 	"$INPC":   "INPC",
 	"$INPB":   "INPB",

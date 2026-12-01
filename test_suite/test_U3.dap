@@ -1,0 +1,11 @@
+program U3
+kamus
+    s1, s2, s3 : string
+algoritma
+    s1 <- "Telkom"
+    s2 <- "Telkom"
+    s3 <- "Bandung"
+    output(s1 == s2)
+    output(s1 != s3)
+    output(s1 == s3)
+endprogram

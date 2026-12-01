@@ -1,0 +1,11 @@
+program T2
+kamus
+    a : integer
+algoritma
+    input(a)
+    depend on (a)
+        1 : output("Hello")
+        2 : output("Hi")
+        default : output("No")
+    enddependon
+endprogram

@@ -1,0 +1,11 @@
+program WhileDo
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    i <- a
+    while i <= b do
+        output(i)
+        i <- i + 1
+    endwhile
+endprogram

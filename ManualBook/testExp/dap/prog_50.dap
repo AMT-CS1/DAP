@@ -1,0 +1,11 @@
+program RepeatUntil
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    i <- a
+    repeat
+        output(i)
+        i <- i + 1
+    until i > b
+endprogram

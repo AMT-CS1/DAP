@@ -1,0 +1,7 @@
+program IOBoolean
+kamus
+    a, b : boolean
+algoritma
+    input(a, b)
+    output(b, a)
+endprogram

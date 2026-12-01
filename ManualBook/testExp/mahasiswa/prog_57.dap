@@ -1,0 +1,11 @@
+program BilanganGenap
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    for i <- a to b do
+        if i mod 2 == 0 then
+            output(i)
+        endif
+    endfor
+endprogram

@@ -1,0 +1,9 @@
+program ForDowntoDo
+kamus
+    a, b, i : integer
+algoritma
+    input(a, b)
+    for i <- a downto b do
+        output(i)
+    endfor
+endprogram

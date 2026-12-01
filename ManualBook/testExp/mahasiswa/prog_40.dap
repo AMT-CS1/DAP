@@ -1,0 +1,9 @@
+program LogikaBerantai
+kamus
+    d1, d2, d3, d4 : integer
+    terurut : boolean
+algoritma
+    input(d1, d2, d3, d4)
+    terurut <- (d1 < d2) and (d2 < d3) and (d3 < d4)
+    output(terurut)
+endprogram

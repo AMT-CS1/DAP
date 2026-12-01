@@ -1,0 +1,874 @@
+[
+  {
+    "name": "dap",
+    "total": 63,
+    "passed": 63,
+    "failed": 0,
+    "warnings": 0,
+    "tests": [
+      {
+        "file": "dap/prog_01.dap",
+        "title": "Program 1. Mencetak string \\titlecode{\"Hello, World!\"",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_02.dap",
+        "title": "Program 2. Mencetak string melalui variabel",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_03.dap",
+        "title": "Program 3. Mencetak bilangan bulat (\\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_04.dap",
+        "title": "Program 4. Mencetak bilangan riil (\\titlecode{real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_05.dap",
+        "title": "Program 5. Mencetak karakter (\\titlecode{character",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_06.dap",
+        "title": "Program 6. Mencetak banyak nilai sekaligus (multi-argumen)",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_07.dap",
+        "title": "Program 7. Variabel bertipe bilangan bulat (\\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_08.dap",
+        "title": "Program 8. Variabel bertipe bilangan riil (\\titlecode{real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_09.dap",
+        "title": "Program 9. Variabel bertipe teks (\\titlecode{string",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_10.dap",
+        "title": "Program 10. Variabel bertipe karakter (\\titlecode{char",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_11.dap",
+        "title": "Program 11. Variabel bertipe \\titlecode{boolean",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_12.dap",
+        "title": "Program 12. Deklarasi beberapa variabel sekaligus",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_13.dap",
+        "title": "Program 13. Inisialisasi variabel langsung di bagian \\titlecode{kamus",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_14.dap",
+        "title": "Program 14. Konversi otomatis pada inisialisasi \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_15.dap",
+        "title": "Program 15. Konstanta bertipe \\titlecode{real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_16.dap",
+        "title": "Program 16. Konstanta bertipe \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_17.dap",
+        "title": "Program 17. Promosi otomatis literal \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_18.dap",
+        "title": "Program 18. Komentar satu baris",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_19.dap",
+        "title": "Program 19. Komentar lebih dari satu baris",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_20.dap",
+        "title": "Program 20. Komentar alternatif menggunakan \\titlecode{/\\allowbreak{",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_21.dap",
+        "title": "Program 21. Input dan output bilangan bulat (\\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_22.dap",
+        "title": "Program 22. Input dan output bilangan riil (\\titlecode{real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_23.dap",
+        "title": "Program 23. Input dan output \\titlecode{string",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_24.dap",
+        "title": "Program 24. Perilaku input \\titlecode{string",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_25.dap",
+        "title": "Program 25. Input dan output karakter (\\titlecode{char",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_26.dap",
+        "title": "Program 26. Input dan output \\titlecode{boolean",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_27.dap",
+        "title": "Program 27. Assignment dasar dan konversi \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_28.dap",
+        "title": "Program 28. Penjumlahan (\\titlecode{+",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_29.dap",
+        "title": "Program 29. Pengurangan (\\titlecode{-",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_30.dap",
+        "title": "Program 30. Perkalian (\\titlecode{*",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_31.dap",
+        "title": "Program 31. Pembagian bilangan riil (\\titlecode{/\\allowbreak{",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_32.dap",
+        "title": "Program 32. Pembagian bilangan bulat (\\titlecode{div",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_33.dap",
+        "title": "Program 33. Sisa pembagian (\\titlecode{mod",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_34.dap",
+        "title": "Program 34. Lebih kecil dari (\\titlecode{<",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_35.dap",
+        "title": "Program 35. Lebih kecil dari atau sama dengan (\\titlecode{<=",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_36.dap",
+        "title": "Program 36. Lebih besar dari (\\titlecode{>",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_37.dap",
+        "title": "Program 37. Lebih besar dari atau sama dengan (\\titlecode{>=",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_38.dap",
+        "title": "Program 38. Sama dengan (\\titlecode{==",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_39.dap",
+        "title": "Program 39. Tidak sama dengan (\\titlecode{!=",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_40.dap",
+        "title": "Program 40. Logika \\titlecode{and",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_41.dap",
+        "title": "Program 41. Logika \\titlecode{or",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_42.dap",
+        "title": "Program 42. Logika \\titlecode{not",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_43.dap",
+        "title": "Program 43. Ekspresi logika berantai",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_44.dap",
+        "title": "Program 44. Short-circuit evaluation mencegah pembagian dengan nol",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_45.dap",
+        "title": "Program 45. Operator bitwise pada \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_46.dap",
+        "title": "Program 46. Perulangan \\titlecode{for-to-do",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_47.dap",
+        "title": "Program 47. Perulangan \\titlecode{for-downto-do",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_48.dap",
+        "title": "Program 48. Perulangan \\titlecode{for",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_49.dap",
+        "title": "Program 49. Perulangan \\titlecode{while-do",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_50.dap",
+        "title": "Program 50. Perulangan \\titlecode{repeat-until",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_51.dap",
+        "title": "Program 51. Perulangan bersarang dengan \\titlecode{for",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_52.dap",
+        "title": "Program 52. Perulangan bersarang dengan \\titlecode{while",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_53.dap",
+        "title": "Program 53. Percabangan \\titlecode{if",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_54.dap",
+        "title": "Program 54. Percabangan \\titlecode{if-else",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_55.dap",
+        "title": "Program 55. Percabangan \\titlecode{if-else if",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_56.dap",
+        "title": "Program 56. Percabangan \\titlecode{if-else if-else",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_57.dap",
+        "title": "Program 57. Percabangan \\titlecode{depend on",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_58.dap",
+        "title": "Program 58. Percabangan \\titlecode{depend on",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_59.dap",
+        "title": "Program 59. Percabangan \\titlecode{case-of",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_60.dap",
+        "title": "Program 60. Percabangan bersarang (\\titlecode{nested if",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_61.dap",
+        "title": "Program 61. Mencetak bilangan genap dalam rentang \\titlecode{[a, b]",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_62.dap",
+        "title": "Program 62. Menghitung jumlah bilangan positif hingga sentinel \\titlecode{0",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "dap/prog_63.dap",
+        "title": "Program 63. Konversi nilai angka ke indeks huruf (studi kasus terpadu)",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      }
+    ]
+  },
+  {
+    "name": "mahasiswa",
+    "total": 59,
+    "passed": 59,
+    "failed": 0,
+    "warnings": 0,
+    "tests": [
+      {
+        "file": "mahasiswa/prog_01.dap",
+        "title": "Program 1. Mencetak teks (string) ``Hello, World!''",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_02.dap",
+        "title": "Program 2. Mencetak teks melalui variabel",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_03.dap",
+        "title": "Program 3. Mencetak bilangan bulat",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_04.dap",
+        "title": "Program 4. Mencetak bilangan real (desimal)",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_05.dap",
+        "title": "Program 5. Mencetak satu karakter",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_06.dap",
+        "title": "Program 6. Mencetak beberapa nilai dalam satu baris",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_07.dap",
+        "title": "Program 7. Variabel bertipe bilangan bulat (\\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_08.dap",
+        "title": "Program 8. Variabel bertipe bilangan desimal (\\titlecode{real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_09.dap",
+        "title": "Program 9. Variabel bertipe teks (\\titlecode{string",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_10.dap",
+        "title": "Program 10. Variabel bertipe karakter (\\titlecode{char",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_11.dap",
+        "title": "Program 11. Variabel bertipe logika (\\titlecode{boolean",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_12.dap",
+        "title": "Program 12. Mendeklarasikan beberapa variabel sekaligus",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_13.dap",
+        "title": "Program 13. Memberi nilai awal variabel langsung di \\titlecode{kamus",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_14.dap",
+        "title": "Program 14. Konversi otomatis antara \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_15.dap",
+        "title": "Program 15. Konstanta bertipe \\titlecode{real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_16.dap",
+        "title": "Program 16. Konstanta bertipe \\titlecode{integer",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_17.dap",
+        "title": "Program 17. Komentar satu baris",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_18.dap",
+        "title": "Program 18. Komentar lebih dari satu baris",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_19.dap",
+        "title": "Program 19. Komentar alternatif menggunakan \\titlecode{//",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_20.dap",
+        "title": "Program 20. Input dan output bilangan bulat",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_21.dap",
+        "title": "Program 21. Input dan output bilangan real",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_22.dap",
+        "title": "Program 22. Input dan output string (satu kata)",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_23.dap",
+        "title": "Program 23. Input string yang mengandung spasi",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_24.dap",
+        "title": "Program 24. Input dan output karakter (\\titlecode{char",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_25.dap",
+        "title": "Program 25. Input dan output \\titlecode{boolean",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_26.dap",
+        "title": "Program 26. Assignment penjumlahan dua bilangan",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_27.dap",
+        "title": "Program 27. Penjumlahan (\\titlecode{+",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_28.dap",
+        "title": "Program 28. Pengurangan (\\titlecode{-",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_29.dap",
+        "title": "Program 29. Perkalian (\\titlecode{*",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_30.dap",
+        "title": "Program 30. Pembagian bilangan real (\\titlecode{/",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_31.dap",
+        "title": "Program 31. Pembagian bilangan bulat (\\titlecode{div",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_32.dap",
+        "title": "Program 32. Sisa pembagian (\\titlecode{mod",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_33.dap",
+        "title": "Program 33. Lebih kecil dari (\\titlecode{<",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_34.dap",
+        "title": "Program 34. Lebih kecil dari atau sama dengan (\\titlecode{<=",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_35.dap",
+        "title": "Program 35. Lebih besar dari (\\titlecode{>",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_36.dap",
+        "title": "Program 36. Lebih besar dari atau sama dengan (\\titlecode{>=",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_37.dap",
+        "title": "Program 37. Sama dengan (\\titlecode{==",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_38.dap",
+        "title": "Program 38. Tidak sama dengan (\\titlecode{!=",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_39.dap",
+        "title": "Program 39. Operasi logika \\titlecode{and",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_40.dap",
+        "title": "Program 40. Menggabungkan beberapa kondisi secara berantai",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_41.dap",
+        "title": "Program 41. Mencegah pembagian dengan nol memakai \\titlecode{and",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_42.dap",
+        "title": "Program 42. Perulangan \\titlecode{for-to-do",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_43.dap",
+        "title": "Program 43. Perulangan \\titlecode{for-downto-do",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_44.dap",
+        "title": "Program 44. Perulangan \\titlecode{for",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_45.dap",
+        "title": "Program 45. Perulangan \\titlecode{while-do",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_46.dap",
+        "title": "Program 46. Perulangan \\titlecode{repeat-until",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_47.dap",
+        "title": "Program 47. Perulangan bersarang dengan \\titlecode{for",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_48.dap",
+        "title": "Program 48. Perulangan bersarang dengan \\titlecode{while",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_49.dap",
+        "title": "Program 49. Percabangan \\titlecode{if",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_50.dap",
+        "title": "Program 50. Percabangan \\titlecode{if-else",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_51.dap",
+        "title": "Program 51. Percabangan \\titlecode{if-else if",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_52.dap",
+        "title": "Program 52. Percabangan \\titlecode{if-else if-else",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_53.dap",
+        "title": "Program 53. Percabangan \\titlecode{depend on",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_54.dap",
+        "title": "Program 54. Percabangan \\titlecode{depend on",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_55.dap",
+        "title": "Program 55. Percabangan \\titlecode{case-of",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_56.dap",
+        "title": "Program 56. Percabangan bersarang (\\titlecode{nested if",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_57.dap",
+        "title": "Program 57. Mencetak bilangan genap dalam rentang $[a, b]$",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_58.dap",
+        "title": "Program 58. Menjumlahkan bilangan positif hingga masukan \\titlecode{0",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      },
+      {
+        "file": "mahasiswa/prog_59.dap",
+        "title": "Program 59. Menentukan indeks nilai huruf",
+        "ok": true,
+        "warnings": [],
+        "reason": "OK"
+      }
+    ]
+  }
+]

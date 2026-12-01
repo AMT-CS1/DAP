@@ -1,0 +1,9 @@
+program S4
+kamus
+    a, b, k, i : integer
+algoritma
+    input(a, b, k)
+    for i <- a downto b step k do
+        output(i)
+    endfor
+endprogram

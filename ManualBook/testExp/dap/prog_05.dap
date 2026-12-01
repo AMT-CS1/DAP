@@ -1,0 +1,6 @@
+program CetakKarakterLiteral
+kamus
+    { tidak ada kamus }
+algoritma
+    output('A')
+endprogram

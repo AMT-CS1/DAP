@@ -1,0 +1,9 @@
+program OpLogika
+kamus
+    a, b : boolean
+algoritma
+    input(a, b)
+    output(a and b)
+    output(a or b)
+    output(not a)
+endprogram

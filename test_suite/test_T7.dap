@@ -1,0 +1,8 @@
+program T7
+kamus
+    a : integer
+algoritma
+    a <- 1
+    depend on (a)
+        1 : output("Hello")
+endprogram
